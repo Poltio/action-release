@@ -65,7 +65,9 @@ runs:
         TAG_NAME: ${{ env.app_version }}
         PR_TITLE: ${{ github.event.pull_request.title }}
         PR_BODY: ${{ github.event.pull_request.body }}
+        TARGET_SHA: ${{ github.event.pull_request.merge_commit_sha }}
       run: |
         gh release create "$TAG_NAME" \
+          --target "$TARGET_SHA" \
           --title "$TAG_NAME: $PR_TITLE" \
           --notes "$PR_BODY"

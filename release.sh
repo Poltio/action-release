@@ -9,8 +9,8 @@ checkNumber () {
 	echo "$NUMBER";
 }
 
-# Get the latest tag 
-VERSION=`git describe --abbrev=0 --tags` 
+# Highest version tag; describe can return the lower of two tags on one commit
+VERSION=$(git tag --list 'v*' --sort=-v:refname | head -1)
 # remove the v in the beginning. 
 VERSION="${VERSION/v/}"
 
