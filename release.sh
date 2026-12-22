@@ -10,7 +10,7 @@ checkNumber () {
 }
 
 # Highest version tag; describe can return the lower of two tags on one commit
-VERSION=$(git tag --list 'v[0-9]*' --sort=-v:refname | head -1)
+VERSION=$(git tag --list 'v[0-9]*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -1)
 # remove the v in the beginning. 
 VERSION="${VERSION/v/}"
 
